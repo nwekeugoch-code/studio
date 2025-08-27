@@ -1,0 +1,86 @@
+'use client';
+
+import React from 'react';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Download, CheckCircle, AlertTriangle, FileQuestion } from 'lucide-react';
+import type { RatingData, ScoreData, FacilityInfo, AssessmentData } from '@/types';
+
+interface OverallRatingCardProps {
+  rating: RatingData;
+  scores: ScoreData;
+  facilityInfo: FacilityInfo;
+  assessmentData: AssessmentData;
+  criticalIssuesCount: number;
+  improvementsCount: number;
+  progress: { [key: string]: number };
+  exportReport: () => void;
+}
+
+export default function OverallRatingCard({
+  rating,
+  scores,
+  facilityInfo,
+  assessmentData,
+  criticalIssuesCount,
+  improvementsCount,
+  progress,
+  exportReport
+}: OverallRatingCardProps) {
+  const { icon: RatingIcon } = rating;
+  const totalProgress = Math.round(Object.values(progress).reduce((a, b) => a + b, 0) / Object.keys(progress).length || 0);
+
+  return (
+    <Card className="shadow-xl overflow-hidden">
+      <div className="bg-gradient-to-r from-primary/80 to-accent/80 p-8 text-center text-primary-foreground">
+        <RatingIcon className="w-20 h-20 mx-auto mb-4 opacity-90 drop-shadow-lg" />
+        <h2 className="text-4xl md:text-5xl font-bold mb-2 drop-shadow-md">{rating.rating}</h2>
+        <p className="text-xl opacity-90">Overall Assessment Score: {scores.overall}%</p>
+        <p className="text-sm opacity-75 mt-2">{rating.description}</p>
+      </div>
+
+      <CardContent className="p-6">
+        <div className="flex flex-wrap items-center justify-between text-sm text-muted-foreground mb-6 gap-4">
+          <span>Assessment Date: {new Date().toLocaleDateString()}</span>
+          <span className="font-semibold">Facility: {facilityInfo.name || 'Not specified'}</span>
+        </div>
+        
+        <div className="bg-muted rounded-lg p-4">
+          <h4 className="font-semibold text-foreground mb-4 text-lg">Assessment Summary</h4>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div className="p-2 rounded-lg bg-card">
+              <FileQuestion className="mx-auto h-6 w-6 text-primary mb-1"/>
+              <div className="text-2xl font-bold text-primary">{Object.keys(assessmentData).length}</div>
+              <div className="text-xs text-muted-foreground">Answered</div>
+            </div>
+            <div className="p-2 rounded-lg bg-card">
+              <AlertTriangle className="mx-auto h-6 w-6 text-destructive mb-1"/>
+              <div className="text-2xl font-bold text-destructive">{criticalIssuesCount}</div>
+              <div className="text-xs text-muted-foreground">Critical Issues</div>
+            </div>
+             <div className="p-2 rounded-lg bg-card">
+              <CheckCircle className="mx-auto h-6 w-6 text-orange-500 mb-1"/>
+              <div className="text-2xl font-bold text-orange-500">{improvementsCount}</div>
+              <div className="text-xs text-muted-foreground">Improvements</div>
+            </div>
+            <div className="p-2 rounded-lg bg-card">
+               <div className="text-2xl font-bold text-accent">{totalProgress}%</div>
+               <div className="text-xs text-muted-foreground mt-2">Completed</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="text-center mt-8">
+          <Button
+            onClick={exportReport}
+            size="lg"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:shadow-xl transition-shadow"
+          >
+            <Download className="w-5 h-5 mr-2" />
+            Export Complete Assessment Report
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
