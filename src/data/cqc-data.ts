@@ -1,4 +1,4 @@
-import { Shield, Target, Heart, Users, TrendingUp } from 'lucide-react';
+import { Shield, Target, Heart, Users, TrendingUp, HandHeart, Ear, BrainCircuit } from 'lucide-react';
 import type { CQCData } from '@/types';
 
 export const cqcDomains: CQCData = {
@@ -155,16 +155,16 @@ export const cqcDomains: CQCData = {
       },
       {
         id: 'caring-3',
-        category: 'Involvement in Care',
-        question: 'Are people involved in decisions about their care and treatment?',
-        keyLines: ['Shared decision-making', 'Care plan involvement', 'Family consultation', 'Accessible information'],
+        category: 'Emotional Support',
+        question: 'Are people provided with emotional support to meet their needs?',
+        keyLines: ['Emotional support plans', 'Staff training in emotional intelligence', 'Access to counselling', 'Family involvement in support'],
         weight: 'high',
-        guidance: 'Review how people are supported to be involved in their own care planning and decision-making.',
+        guidance: 'Evaluate the availability and quality of emotional support for residents, including staff skills and resources.',
         benchmarks: {
-          outstanding: 'People are true partners in their care, with innovative methods for involvement.',
-          good: 'People are consistently involved in their care decisions.',
-          requiresImprovement: 'Attempts are made to involve people, but it is not consistent.',
-          inadequate: 'People are not involved in their care decisions.'
+            outstanding: 'A proactive and highly personalised approach to emotional wellbeing is embedded in the culture.',
+            good: 'People consistently receive effective emotional support.',
+            requiresImprovement: 'Emotional support is available but may be inconsistent or not always effective.',
+            inadequate: 'Emotional needs are frequently not met, leading to distress.'
         }
       }
     ]
@@ -206,13 +206,13 @@ export const cqcDomains: CQCData = {
       },
       {
         id: 'responsive-3',
-        category: 'Complaints',
-        question: 'Is there an effective and accessible complaints system?',
+        category: 'Listening to Concerns',
+        question: 'Is there an effective system to listen to and act on concerns and complaints?',
         keyLines: ['Complaints policy', 'Logging and investigation', 'Learning from complaints', 'Feedback on outcomes'],
         weight: 'medium',
         guidance: 'Examine the complaints procedure, how complaints are handled, and what is learned from them.',
         benchmarks: {
-          outstanding: 'Proactive approach to complaints, with clear learning and service improvement.',
+          outstanding: 'A proactive approach to complaints, with clear learning and service improvement.',
           good: 'A clear and effective complaints process is in place and used.',
           requiresImprovement: 'A complaints system exists, but it may not be accessible or effective.',
           inadequate: 'No clear complaints system, or complaints are not handled properly.'
@@ -257,16 +257,16 @@ export const cqcDomains: CQCData = {
       },
       {
         id: 'wellled-3',
-        category: 'Staff Engagement',
-        question: 'Are staff supported, and is there a positive, open culture?',
-        keyLines: ['Staff surveys', 'Supervision records', 'Team meetings', 'Whistleblowing policy'],
+        category: 'Learning and Improvement',
+        question: 'Is there a culture of continuous learning, improvement and innovation?',
+        keyLines: ['Learning from incidents', 'Staff development', 'Innovation initiatives', 'Service user feedback integration'],
         weight: 'high',
-        guidance: 'Look for evidence of staff support, morale, and an open culture where staff can raise concerns.',
+        guidance: 'Assess how the service learns from events, supports staff development, and encourages innovation to improve care.',
         benchmarks: {
-          outstanding: 'Exceptionally positive and open culture, with high staff morale and engagement.',
-          good: 'Staff feel supported and there is a positive culture.',
-          requiresImprovement: 'Staff support is inconsistent, and culture could be more open.',
-          inadequate: 'A closed or blame culture, with low staff morale.'
+            outstanding: 'A deeply embedded culture of learning and innovation drives continuous service improvement.',
+            good: 'The service consistently learns and improves from feedback and incidents.',
+            requiresImprovement: 'There is some learning, but it is not consistently applied to improve the service.',
+            inadequate: 'The service fails to learn from mistakes or feedback, and does not improve.'
         }
       }
     ]
