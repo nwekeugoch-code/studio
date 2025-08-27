@@ -152,6 +152,20 @@ export const cqcDomains: CQCData = {
           requiresImprovement: 'Generally respectful but occasional lapses',
           inadequate: 'Privacy and dignity not adequately protected'
         }
+      },
+      {
+        id: 'caring-3',
+        category: 'Involvement in Care',
+        question: 'Are people involved in decisions about their care and treatment?',
+        keyLines: ['Shared decision-making', 'Care plan involvement', 'Family consultation', 'Accessible information'],
+        weight: 'high',
+        guidance: 'Review how people are supported to be involved in their own care planning and decision-making.',
+        benchmarks: {
+          outstanding: 'People are true partners in their care, with innovative methods for involvement.',
+          good: 'People are consistently involved in their care decisions.',
+          requiresImprovement: 'Attempts are made to involve people, but it is not consistent.',
+          inadequate: 'People are not involved in their care decisions.'
+        }
       }
     ]
   },
@@ -189,6 +203,20 @@ export const cqcDomains: CQCData = {
           requiresImprovement: 'Basic activities but limited individual focus',
           inadequate: 'Poor activity provision leading to boredom'
         }
+      },
+      {
+        id: 'responsive-3',
+        category: 'Complaints',
+        question: 'Is there an effective and accessible complaints system?',
+        keyLines: ['Complaints policy', 'Logging and investigation', 'Learning from complaints', 'Feedback on outcomes'],
+        weight: 'medium',
+        guidance: 'Examine the complaints procedure, how complaints are handled, and what is learned from them.',
+        benchmarks: {
+          outstanding: 'Proactive approach to complaints, with clear learning and service improvement.',
+          good: 'A clear and effective complaints process is in place and used.',
+          requiresImprovement: 'A complaints system exists, but it may not be accessible or effective.',
+          inadequate: 'No clear complaints system, or complaints are not handled properly.'
+        }
       }
     ]
   },
@@ -225,6 +253,20 @@ export const cqcDomains: CQCData = {
           good: 'Robust governance with effective monitoring systems',
           requiresImprovement: 'Basic governance but some system weaknesses',
           inadequate: 'Poor governance failing to assure quality'
+        }
+      },
+      {
+        id: 'wellled-3',
+        category: 'Staff Engagement',
+        question: 'Are staff supported, and is there a positive, open culture?',
+        keyLines: ['Staff surveys', 'Supervision records', 'Team meetings', 'Whistleblowing policy'],
+        weight: 'high',
+        guidance: 'Look for evidence of staff support, morale, and an open culture where staff can raise concerns.',
+        benchmarks: {
+          outstanding: 'Exceptionally positive and open culture, with high staff morale and engagement.',
+          good: 'Staff feel supported and there is a positive culture.',
+          requiresImprovement: 'Staff support is inconsistent, and culture could be more open.',
+          inadequate: 'A closed or blame culture, with low staff morale.'
         }
       }
     ]
