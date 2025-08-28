@@ -1,3 +1,4 @@
+
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { cqcDomains } from '@/data/cqc-data';
@@ -44,10 +45,10 @@ export const generateKloeChecklist = () => {
         yPos += 8;
 
         domain.qualityStatements.forEach(qs => {
-             const evidenceContent = qs.evidenceCategories.map(ec => `☐ ${ec}`).join('\n');
+             const vitalDataContent = qs.vitalData.map(ec => `• ${ec}`).join('\n');
              const questionText = `Quality Statement: ${qs.title}`;
              const statementText = `"${qs.statement}"`;
-             const content = `Evidence Categories to Consider:\n${evidenceContent}`;
+             const content = `Vital Data & Documents to Consider:\n${vitalDataContent}`;
              
              const questionHeight = doc.getTextDimensions(doc.splitTextToSize(questionText, 180)).h;
              const statementHeight = doc.getTextDimensions(doc.splitTextToSize(statementText, 180)).h;

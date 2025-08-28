@@ -69,18 +69,7 @@ export default function QuestionCard({ question, domain, answerData, onAnswer }:
                     View Guidance
                 </AccordionTrigger>
                 <AccordionContent className="pt-2">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="bg-muted rounded-lg p-4 border">
-                      <h4 className="flex items-center gap-2 mb-2 font-semibold text-primary"><ShieldQuestion className="w-4 h-4" /> Evidence Categories</h4>
-                      <ul className="space-y-1">
-                          {question.evidenceCategories.map((line, idx) => (
-                            <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
-                              <span className="mt-1.5 w-1.5 h-1.5 bg-primary/50 rounded-full shrink-0"></span>
-                              {line}
-                            </li>
-                          ))}
-                      </ul>
-                    </div>
+                  <div className="grid grid-cols-1 gap-4">
                      <div className="bg-muted rounded-lg p-4 border">
                       <h4 className="flex items-center gap-2 mb-2 font-semibold text-primary"><BookOpen className="w-4 h-4" /> Vital Data & Documents</h4>
                       <ul className="space-y-1">

@@ -5,7 +5,6 @@ export interface QualityStatement {
   id: string;
   title: string;
   statement: string;
-  evidenceCategories: string[];
   vitalData: string[];
 }
 
