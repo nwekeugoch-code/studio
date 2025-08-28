@@ -11,7 +11,10 @@ import { Sidebar, SidebarProvider, SidebarTrigger, SidebarInset, SidebarContent,
 import { DomainNavigation } from '@/components/assessment/domain-navigation';
 import { FacilityInfoCard } from '@/components/assessment/facility-info-card';
 import { Button } from '@/components/ui/button';
-import { BarChart3 } from 'lucide-react';
+import { BarChart3, FileText } from 'lucide-react';
+import ResourcesView from '@/components/resources/resources-view';
+
+type View = 'assessment' | 'results' | 'resources';
 
 export default function CQCAssessmentPro() {
   const [currentDomain, setCurrentDomain] = useState<string>('safe');
@@ -26,7 +29,7 @@ export default function CQCAssessmentPro() {
     phone: '',
     email: ''
   });
-  const [showResults, setShowResults] = useState(false);
+  const [activeView, setActiveView] = useState<View>('assessment');
 
   const progress = useMemo(() => calculateProgress(cqcDomains, assessmentData), [assessmentData]);
   const scores: ScoreData = useMemo(() => calculateScores(cqcDomains, assessmentData), [assessmentData]);
@@ -49,6 +52,36 @@ export default function CQCAssessmentPro() {
     exportReport(facilityInfo, scores, rating, assessmentData, cqcDomains);
   };
 
+  const renderContent = () => {
+    switch(activeView) {
+      case 'assessment':
+        return (
+          <AssessmentView
+            cqcDomains={cqcDomains}
+            currentDomain={currentDomain}
+            assessmentData={assessmentData}
+            handleAnswer={handleAnswer}
+          />
+        );
+      case 'results':
+        return (
+          <ResultsView
+            facilityInfo={facilityInfo}
+            cqcDomains={cqcDomains}
+            assessmentData={assessmentData}
+            scores={scores}
+            rating={rating}
+            progress={progress}
+            exportReport={handleExport}
+          />
+        );
+      case 'resources':
+        return <ResourcesView />;
+      default:
+        return null;
+    }
+  }
+
   return (
     <SidebarProvider>
       <Sidebar>
@@ -61,8 +94,8 @@ export default function CQCAssessmentPro() {
             progress={progress}
             currentDomain={currentDomain}
             setCurrentDomain={setCurrentDomain}
-            showResults={showResults}
-            setShowResults={setShowResults}
+            activeView={activeView}
+            setActiveView={setActiveView}
           />
         </SidebarContent>
       </Sidebar>
@@ -71,35 +104,18 @@ export default function CQCAssessmentPro() {
             <div className="flex items-center gap-2">
               <SidebarTrigger className="md:hidden" />
               <Button
-                onClick={() => setShowResults(!showResults)}
+                onClick={() => setActiveView(activeView === 'results' ? 'assessment' : 'results')}
                 variant="outline"
                 className="transition-all duration-300 whitespace-nowrap"
                 size="sm"
               >
                 <BarChart3 className="w-4 h-4 mr-2" />
-                {showResults ? 'Go to Assessment' : 'View Results'}
+                {activeView === 'results' ? 'Go to Assessment' : 'View Results'}
               </Button>
             </div>
           </Header>
         <main className="p-4 md:p-6 flex-1">
-          {!showResults ? (
-            <AssessmentView
-              cqcDomains={cqcDomains}
-              currentDomain={currentDomain}
-              assessmentData={assessmentData}
-              handleAnswer={handleAnswer}
-            />
-          ) : (
-            <ResultsView
-              facilityInfo={facilityInfo}
-              cqcDomains={cqcDomains}
-              assessmentData={assessmentData}
-              scores={scores}
-              rating={rating}
-              progress={progress}
-              exportReport={handleExport}
-            />
-          )}
+          {renderContent()}
         </main>
       </SidebarInset>
     </SidebarProvider>
