@@ -55,7 +55,7 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
             </SheetHeader>
             <div className="space-y-4 py-4">
               <div>
-                <Label htmlFor="name" className="text-sm font-semibold">Facility Name</Label>
+                <Label htmlFor="name" className="text-sm font-medium">Facility Name</Label>
                 <Input
                   id="name"
                   name="name"
@@ -67,7 +67,7 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
                 />
               </div>
               <div>
-                <Label htmlFor="manager" className="text-sm font-semibold">Manager Name</Label>
+                <Label htmlFor="manager" className="text-sm font-medium">Manager Name</Label>
                 <Input
                   id="manager"
                   name="manager"
@@ -79,7 +79,7 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
                 />
               </div>
                <div>
-                <Label htmlFor="type" className="text-sm font-semibold">Facility Type</Label>
+                <Label htmlFor="type" className="text-sm font-medium">Facility Type</Label>
                 <Input
                   id="type"
                   name="type"
@@ -91,7 +91,7 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
                 />
               </div>
                <div>
-                <Label htmlFor="bedCount" className="text-sm font-semibold">Bed Count</Label>
+                <Label htmlFor="bedCount" className="text-sm font-medium">Bed Count</Label>
                 <Input
                   id="bedCount"
                   name="bedCount"
@@ -103,7 +103,7 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
                 />
               </div>
                <div>
-                <Label htmlFor="registrationNumber" className="text-sm font-semibold">Registration No.</Label>
+                <Label htmlFor="registrationNumber" className="text-sm font-medium">Registration No.</Label>
                 <Input
                   id="registrationNumber"
                   name="registrationNumber"
@@ -115,7 +115,7 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
                 />
               </div>
                <div>
-                <Label htmlFor="address" className="text-sm font-semibold">Address</Label>
+                <Label htmlFor="address" className="text-sm font-medium">Address</Label>
                 <Input
                   id="address"
                   name="address"
@@ -127,7 +127,7 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
                 />
               </div>
               <div>
-                <Label htmlFor="phone" className="text-sm font-semibold">Phone Number</Label>
+                <Label htmlFor="phone" className="text-sm font-medium">Phone Number</Label>
                 <Input
                   id="phone"
                   name="phone"
@@ -139,7 +139,7 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
                 />
               </div>
               <div>
-                <Label htmlFor="email" className="text-sm font-semibold">Email Address</Label>
+                <Label htmlFor="email" className="text-sm font-medium">Email Address</Label>
                 <Input
                   id="email"
                   name="email"
