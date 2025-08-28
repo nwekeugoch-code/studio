@@ -27,8 +27,8 @@ const generatePdfScaffold = (title: string, subtitle: string) => {
 
 export const generateKloeChecklist = () => {
     const { doc, pageHeight, yPos: initialYPos } = generatePdfScaffold(
-        'Key Lines of Enquiry (KLOE) Checklist',
-        'Use this checklist to self-assess your service against the CQC\'s Key Lines of Enquiry. For each question, consider what evidence you have to demonstrate your performance.'
+        'Quality Statement Checklist',
+        'Use this checklist to self-assess your service against the CQC\'s Quality Statements. For each statement, consider what evidence you have to demonstrate your performance.'
     );
     let yPos = initialYPos;
 
@@ -43,15 +43,17 @@ export const generateKloeChecklist = () => {
         doc.text(domain.title, 14, yPos);
         yPos += 8;
 
-        domain.questions.forEach(question => {
-             const kloeContent = question.keyLines.map(kloe => `☐ ${kloe}`).join('\n');
-             const questionText = `Q: ${question.question}`;
-             const content = `Key Lines of Enquiry:\n${kloeContent}`;
+        domain.qualityStatements.forEach(qs => {
+             const evidenceContent = qs.evidenceCategories.map(ec => `☐ ${ec}`).join('\n');
+             const questionText = `Quality Statement: ${qs.title}`;
+             const statementText = `"${qs.statement}"`;
+             const content = `Evidence Categories to Consider:\n${evidenceContent}`;
              
              const questionHeight = doc.getTextDimensions(doc.splitTextToSize(questionText, 180)).h;
+             const statementHeight = doc.getTextDimensions(doc.splitTextToSize(statementText, 180)).h;
              const contentHeight = doc.getTextDimensions(doc.splitTextToSize(content, 180)).h;
 
-             if (yPos + questionHeight + contentHeight > pageHeight - 20) {
+             if (yPos + questionHeight + statementHeight + contentHeight > pageHeight - 20) {
                 doc.addPage();
                 yPos = 20;
              }
@@ -59,9 +61,13 @@ export const generateKloeChecklist = () => {
              doc.setFontSize(11);
              doc.setFont('helvetica', 'bold');
              doc.text(doc.splitTextToSize(questionText, 180), 14, yPos);
-             yPos += questionHeight + 2;
+             yPos += questionHeight;
 
              doc.setFontSize(10);
+             doc.setFont('helvetica', 'italic');
+             doc.text(doc.splitTextToSize(statementText, 180), 14, yPos);
+             yPos += statementHeight + 4;
+
              doc.setFont('helvetica', 'normal');
              doc.text(doc.splitTextToSize(content, 180), 16, yPos);
              yPos += contentHeight + 8;
@@ -72,14 +78,14 @@ export const generateKloeChecklist = () => {
         yPos += 5;
     });
 
-    doc.save('CQC_KLOE_Checklist.pdf');
+    doc.save('CQC_Quality_Statement_Checklist.pdf');
 };
 
 
 export const generateFullAssessmentTemplate = () => {
     const { doc, pageHeight, yPos: initialYPos } = generatePdfScaffold(
         'Full Assessment Template',
-        'This blank template can be used to conduct a full internal CQC assessment. Fill in the details for each question to build a comprehensive picture of your service\'s quality and compliance.'
+        'This blank template can be used to conduct a full internal CQC assessment based on the new Quality Statements framework. Fill in the details for each statement to build a comprehensive picture of your service\'s quality and compliance.'
     );
     let yPos = initialYPos;
 
@@ -108,11 +114,13 @@ export const generateFullAssessmentTemplate = () => {
         doc.text(`Domain: ${domain.title}`, 14, yPos);
         yPos += 10;
 
-        domain.questions.forEach(question => {
-            const questionText = `Q: ${question.question}`;
+        domain.qualityStatements.forEach(qs => {
+            const questionText = `Quality Statement: ${qs.title}`;
+            const statementText = `"${qs.statement}"`;
             const questionHeight = doc.getTextDimensions(doc.splitTextToSize(questionText, 180)).h;
+            const statementHeight = doc.getTextDimensions(doc.splitTextToSize(statementText, 180)).h;
 
-            if (yPos + questionHeight + 120 > pageHeight - 20) { // Approx height for fields
+            if (yPos + questionHeight + statementHeight + 120 > pageHeight - 20) { // Approx height for fields
                 doc.addPage();
                 yPos = 20;
             }
@@ -120,7 +128,12 @@ export const generateFullAssessmentTemplate = () => {
             doc.setFontSize(11);
             doc.setFont('helvetica', 'bold');
             doc.text(doc.splitTextToSize(questionText, 180), 14, yPos);
-            yPos += questionHeight + 2;
+            yPos += questionHeight;
+
+            doc.setFontSize(10);
+            doc.setFont('helvetica', 'italic');
+            doc.text(doc.splitTextToSize(statementText, 180), 14, yPos);
+            yPos += statementHeight + 4;
             
             doc.setFontSize(10);
             doc.setFont('helvetica', 'bold');

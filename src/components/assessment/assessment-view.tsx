@@ -39,13 +39,13 @@ export default function AssessmentView({
       </div>
 
       <div className="space-y-6">
-        {activeDomain.questions.map(question => (
+        {activeDomain.qualityStatements.map(qs => (
           <QuestionCard
-            key={question.id}
-            question={question}
+            key={qs.id}
+            question={qs}
             domain={activeDomain}
-            answerData={assessmentData[question.id]}
-            onAnswer={(answer, evidence, actionPlan) => handleAnswer(question.id, answer, evidence, actionPlan)}
+            answerData={assessmentData[qs.id]}
+            onAnswer={(answer, evidence, actionPlan) => handleAnswer(qs.id, answer, evidence, actionPlan)}
           />
         ))}
       </div>

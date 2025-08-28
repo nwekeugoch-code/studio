@@ -29,20 +29,20 @@ export default function ResultsView({
   exportReport,
 }: ResultsViewProps) {
   const criticalIssues = Object.values(cqcDomains)
-    .flatMap(domain => domain.questions.map(q => ({...q, domainTitle: domain.title})))
+    .flatMap(domain => domain.qualityStatements.map(q => ({...q, domainTitle: domain.title})))
     .filter(question => {
       const answer = assessmentData[question.id];
-      return answer && answer.answer === 'inadequate' && question.weight === 'critical';
+      return answer && answer.answer === 'inadequate';
     });
 
   const improvements = Object.values(cqcDomains)
-    .flatMap(domain => domain.questions.map(q => ({ ...q, domainTitle: domain.title })))
+    .flatMap(domain => domain.qualityStatements.map(q => ({ ...q, domainTitle: domain.title })))
     .filter(question => {
       const answer = assessmentData[question.id];
       return answer && (answer.answer === 'inadequate' || answer.answer === 'requiresImprovement');
     })
     .map(question => ({
-      question: question.question,
+      question: question.statement,
       domain: question.domainTitle,
       actionPlan: assessmentData[question.id]?.actionPlan || ''
     }));

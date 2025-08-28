@@ -7,13 +7,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { BookOpen, Info, Award } from 'lucide-react';
-import type { Question, Domain, AssessmentAnswer, Rating } from '@/types';
+import { BookOpen, Info, Award, ShieldQuestion } from 'lucide-react';
+import type { QualityStatement, Domain, AssessmentAnswer, Rating } from '@/types';
 import { AiSuggestions } from './ai-suggestions';
 import { cn } from '@/lib/utils';
 
 interface QuestionCardProps {
-  question: Question;
+  question: QualityStatement;
   domain: Domain;
   answerData?: AssessmentAnswer;
   onAnswer: (answer: Rating, evidence: string, actionPlan: string) => void;
@@ -53,14 +53,11 @@ export default function QuestionCard({ question, domain, answerData, onAnswer }:
        <div className="p-4 md:p-6">
           <div className="flex items-center gap-3 mb-2">
               <Badge style={{ backgroundColor: `${domain.color}20`, color: domain.color }} className="border-none font-semibold">
-                {question.category}
+                {question.title}
             </Badge>
-            {question.weight === 'critical' && (
-                <Badge variant="destructive">CRITICAL</Badge>
-            )}
           </div>
           <h3 className="text-base md:text-lg font-semibold text-foreground leading-snug">
-            {question.question}
+            "{question.statement}"
           </h3>
         </div>
       
@@ -68,18 +65,25 @@ export default function QuestionCard({ question, domain, answerData, onAnswer }:
         <Accordion type="single" collapsible className="mb-6 -mx-4 md:-mx-6 px-4 md:px-6">
             <AccordionItem value="guidance" className="border-0">
                  <AccordionTrigger className="text-sm md:text-base py-3 hover:no-underline">
-                    View Guidance & Benchmarks
+                    View Guidance
                 </AccordionTrigger>
                 <AccordionContent className="pt-2">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="bg-muted rounded-lg p-4 border">
-                      <h4 className="flex items-center gap-2 mb-2 font-semibold text-primary"><Info className="w-4 h-4" /> Assessment Guidance</h4>
-                      <p className="text-sm text-muted-foreground">{question.guidance}</p>
-                    </div>
-                    <div className="bg-muted rounded-lg p-4 border">
-                      <h4 className="flex items-center gap-2 mb-2 font-semibold text-primary"><BookOpen className="w-4 h-4" /> Key Lines of Enquiry</h4>
+                      <h4 className="flex items-center gap-2 mb-2 font-semibold text-primary"><ShieldQuestion className="w-4 h-4" /> Evidence Categories</h4>
                       <ul className="space-y-1">
-                          {question.keyLines.map((line, idx) => (
+                          {question.evidenceCategories.map((line, idx) => (
+                            <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
+                              <span className="mt-1.5 w-1.5 h-1.5 bg-primary/50 rounded-full shrink-0"></span>
+                              {line}
+                            </li>
+                          ))}
+                      </ul>
+                    </div>
+                     <div className="bg-muted rounded-lg p-4 border">
+                      <h4 className="flex items-center gap-2 mb-2 font-semibold text-primary"><BookOpen className="w-4 h-4" /> Vital Data & Documents</h4>
+                      <ul className="space-y-1">
+                          {question.vitalData.map((line, idx) => (
                             <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
                               <span className="mt-1.5 w-1.5 h-1.5 bg-primary/50 rounded-full shrink-0"></span>
                               {line}
@@ -88,21 +92,8 @@ export default function QuestionCard({ question, domain, answerData, onAnswer }:
                       </ul>
                     </div>
                     <div className="bg-muted rounded-lg p-4 border md:col-span-2">
-                      <h4 className="flex items-center gap-2 mb-2 font-semibold text-primary"><Award className="w-4 h-4" /> Rating Benchmarks</h4>
-                      <div className="space-y-1 text-sm text-muted-foreground">
-                        {Object.entries(question.benchmarks).map(([level, description]) => (
-                          <p key={level}>
-                            <span className={cn('font-semibold', {
-                              'text-green-600': level === 'outstanding',
-                              'text-blue-600': level === 'good',
-                              'text-orange-600': level === 'requiresImprovement',
-                              'text-red-600': level === 'inadequate',
-                            })}>
-                              {level.charAt(0).toUpperCase() + level.slice(1).replace('I', ' I')}:
-                            </span> {description}
-                          </p>
-                        ))}
-                      </div>
+                      <h4 className="flex items-center gap-2 mb-2 font-semibold text-primary"><Award className="w-4 h-4" /> 'Outstanding' Reference</h4>
+                      <p className="text-sm text-muted-foreground">{question.outstandingReference}</p>
                     </div>
                   </div>
                 </AccordionContent>

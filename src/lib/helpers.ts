@@ -6,7 +6,7 @@ import type { CQCData, AssessmentData, FacilityInfo, ScoreData, RatingData, Rati
 export const calculateProgress = (cqcDomains: CQCData, assessmentData: AssessmentData) => {
   const newProgress: { [key: string]: number } = {};
   Object.keys(cqcDomains).forEach(domain => {
-    const questions = cqcDomains[domain].questions;
+    const questions = cqcDomains[domain].qualityStatements;
     const answered = questions.filter(q => assessmentData[q.id]).length;
     newProgress[domain] = (answered / questions.length) * 100;
   });
@@ -14,25 +14,23 @@ export const calculateProgress = (cqcDomains: CQCData, assessmentData: Assessmen
 };
 
 export const calculateScores = (cqcDomains: CQCData, assessmentData: AssessmentData): ScoreData => {
-  const allQuestions = Object.values(cqcDomains).flatMap(d => d.questions);
+  const allQuestions = Object.values(cqcDomains).flatMap(d => d.qualityStatements);
   const totalQuestions = allQuestions.length;
   const answeredQuestions = Object.keys(assessmentData).length;
 
   let totalScore = 0;
-  let totalWeight = 0;
+  const totalWeight = totalQuestions * 4; // Each question is equally weighted now
   const domainScores: { [key: string]: number } = {};
   
   Object.entries(cqcDomains).forEach(([domainKey, domain]) => {
     let domainScore = 0;
-    let domainWeight = 0;
     
-    const domainQuestions = domain.questions;
+    const domainQuestions = domain.qualityStatements;
     const answeredDomainQuestions = domainQuestions.filter(q => assessmentData[q.id]).length;
 
     domainQuestions.forEach(question => {
       const answer = assessmentData[question.id];
       if (answer) {
-        const weight = question.weight === 'critical' ? 4 : question.weight === 'high' ? 3 : 2;
         let score;
         
         switch(answer.answer) {
@@ -43,22 +41,19 @@ export const calculateScores = (cqcDomains: CQCData, assessmentData: AssessmentD
           default: score = 0;
         }
         
-        domainScore += score * weight;
-        domainWeight += weight;
+        domainScore += score;
+        totalScore += score;
       }
     });
     
-    totalScore += domainScore;
-    totalWeight += domainWeight;
-
     // Calculate domain score only if all questions in that domain are answered
     if (answeredDomainQuestions === domainQuestions.length) {
-      domainScores[domainKey] = domainWeight > 0 ? Math.round((domainScore / (domainWeight * 4)) * 100) : 0;
+      domainScores[domainKey] = domainQuestions.length > 0 ? Math.round((domainScore / (domainQuestions.length * 4)) * 100) : 0;
     }
   });
   
   const overall = answeredQuestions === totalQuestions && totalWeight > 0 
-    ? Math.round((totalScore / (totalWeight * 4)) * 100) 
+    ? Math.round((totalScore / totalWeight) * 100) 
     : null;
 
   return { overall, domains: domainScores };
@@ -164,7 +159,7 @@ export const exportReport = (
 
   // ==== DETAILED FINDINGS ====
   Object.values(cqcDomains).forEach(domain => {
-      const domainAnswers = domain.questions.filter(q => assessmentData[q.id]);
+      const domainAnswers = domain.qualityStatements.filter(q => assessmentData[q.id]);
       if (domainAnswers.length === 0) return; // Skip domains with no answers
 
       yPos = (doc as any).lastAutoTable.finalY;
@@ -183,7 +178,7 @@ export const exportReport = (
       domainAnswers.forEach(question => {
           const answer = assessmentData[question.id];
           if (answer) {
-              const questionContent = `Q: ${question.question}\nCategory: ${question.category}`;
+              const questionContent = `Quality Statement: ${question.title}\n"${question.statement}"`;
               const answerContent = `Rating: ${answer.answer}\n\nEvidence: ${answer.evidence || 'Not provided.'}\n\nAction Plan: ${answer.actionPlan || 'Not required or provided.'}`;
 
               if (yPos > pageHeight - 60) {
@@ -194,7 +189,7 @@ export const exportReport = (
               doc.setFontSize(11);
               doc.setFont('helvetica', 'bold');
               doc.text(doc.splitTextToSize(questionContent, 180), 14, yPos);
-              yPos += 12;
+              yPos += doc.getTextDimensions(doc.splitTextToSize(questionContent, 180)).h + 4;
 
               doc.setFontSize(10);
               doc.setFont('helvetica', 'normal');

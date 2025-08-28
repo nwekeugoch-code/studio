@@ -1,20 +1,12 @@
 import type { LucideIcon } from 'lucide-react';
 
-export interface Benchmark {
-  outstanding: string;
-  good: string;
-  requiresImprovement: string;
-  inadequate: string;
-}
-
-export interface Question {
+export interface QualityStatement {
   id: string;
-  category: string;
-  question: string;
-  keyLines: string[];
-  weight: 'critical' | 'high' | 'medium';
-  guidance: string;
-  benchmarks: Benchmark;
+  title: string;
+  statement: string;
+  evidenceCategories: string[];
+  vitalData: string[];
+  outstandingReference: string;
 }
 
 export interface Domain {
@@ -23,7 +15,7 @@ export interface Domain {
   color: string;
   icon: LucideIcon;
   description: string;
-  questions: Question[];
+  qualityStatements: QualityStatement[];
 }
 
 export interface CQCData {
