@@ -63,6 +63,7 @@ export default function ResultsView({
           <DomainPerformance
               cqcDomains={cqcDomains}
               scores={scores}
+              progress={progress}
           />
           {criticalIssues.length > 0 && <CriticalIssuesCard issues={criticalIssues} />}
         </div>
