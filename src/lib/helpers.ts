@@ -11,7 +11,16 @@ export const calculateProgress = (cqcDomains: CQCData, assessmentData: Assessmen
   return newProgress;
 };
 
-export const calculateOverallScore = (cqcDomains: CQCData, assessmentData: AssessmentData): ScoreData => {
+export const calculateOverallScore = (cqcDomains: CQCData, assessmentData: AssessmentData): ScoreData | null => {
+  const allQuestions = Object.values(cqcDomains).flatMap(d => d.questions);
+  const totalQuestions = allQuestions.length;
+  const answeredQuestions = Object.keys(assessmentData).length;
+
+  // Return null if not all questions are answered
+  if (answeredQuestions < totalQuestions) {
+    return null;
+  }
+  
   let totalScore = 0;
   let totalWeight = 0;
   const domainScores: { [key: string]: number } = {};
@@ -22,6 +31,7 @@ export const calculateOverallScore = (cqcDomains: CQCData, assessmentData: Asses
     
     domain.questions.forEach(question => {
       const answer = assessmentData[question.id];
+      // This check is now somewhat redundant due to the completion check above, but good for safety
       if (answer) {
         const weight = question.weight === 'critical' ? 4 : question.weight === 'high' ? 3 : 2;
         let score;
@@ -36,11 +46,11 @@ export const calculateOverallScore = (cqcDomains: CQCData, assessmentData: Asses
         
         domainScore += score * weight;
         domainWeight += weight;
-        totalScore += score * weight;
-        totalWeight += weight;
       }
     });
     
+    totalScore += domainScore;
+    totalWeight += domainWeight;
     domainScores[domainKey] = domainWeight > 0 ? Math.round((domainScore / (domainWeight * 4)) * 100) : 0;
   });
   
@@ -49,24 +59,24 @@ export const calculateOverallScore = (cqcDomains: CQCData, assessmentData: Asses
 };
 
 export const getRatingFromScore = (score: number): RatingData => {
-  if (score >= 90) return { rating: 'Outstanding', color: '#059669', icon: Star, description: 'Sector-leading performance' };
-  if (score >= 75) return { rating: 'Good', color: '#2563eb', icon: CheckCircle, description: 'Consistently high quality care' };
-  if (score >= 60) return { rating: 'Requires Improvement', color: '#ea580c', icon: AlertCircle, description: 'Some areas need development' };
-  return { rating: 'Inadequate', color: '#dc2626', icon: XCircle, description: 'Significant improvements required' };
+  if (score >= 95) return { rating: 'Outstanding', color: '#059669', icon: Star, description: 'Exceptional, sector-leading performance' };
+  if (score >= 80) return { rating: 'Good', color: '#2563eb', icon: CheckCircle, description: 'Consistent high-quality care, meets all standards' };
+  if (score >= 65) return { rating: 'Requires Improvement', color: '#ea580c', icon: AlertCircle, description: 'Some areas need development to meet standards' };
+  return { rating: 'Inadequate', color: '#dc2626', icon: XCircle, description: 'Significant improvements required, may be in breach of regulations' };
 };
 
 export const exportReport = (
   facilityInfo: FacilityInfo,
-  scores: ScoreData,
-  rating: RatingData,
+  scores: ScoreData | null,
+  rating: RatingData | null,
   assessmentData: AssessmentData
 ) => {
   const report = {
     facilityInfo,
     assessmentDate: new Date().toISOString(),
-    overallScore: scores.overall,
-    overallRating: rating.rating,
-    domainScores: scores.domains,
+    overallScore: scores?.overall,
+    overallRating: rating?.rating,
+    domainScores: scores?.domains,
     assessmentData
   };
   

@@ -3,7 +3,7 @@
 import React from 'react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Download, CheckCircle, AlertTriangle, FileQuestion } from 'lucide-react';
+import { Download, CheckCircle, AlertTriangle, FileQuestion, BarChart3, TrendingUp } from 'lucide-react';
 import type { RatingData, ScoreData, FacilityInfo, AssessmentData } from '@/types';
 
 interface OverallRatingCardProps {
@@ -32,7 +32,7 @@ export default function OverallRatingCard({
 
   return (
     <Card className="shadow-xl overflow-hidden">
-      <div className="bg-gradient-to-r from-primary/80 to-accent/80 p-8 text-center text-primary-foreground">
+      <div className="p-8 text-center text-primary-foreground" style={{ backgroundColor: rating.color }}>
         <RatingIcon className="w-20 h-20 mx-auto mb-4 opacity-90 drop-shadow-lg" />
         <h2 className="text-4xl md:text-5xl font-bold mb-2 drop-shadow-md">{rating.rating}</h2>
         <p className="text-xl opacity-90">Overall Assessment Score: {scores.overall}%</p>
@@ -64,8 +64,9 @@ export default function OverallRatingCard({
               <div className="text-xs text-muted-foreground">Improvements</div>
             </div>
             <div className="p-2 rounded-lg bg-card">
-               <div className="text-2xl font-bold text-accent">{totalProgress}%</div>
-               <div className="text-xs text-muted-foreground mt-2">Completed</div>
+               <TrendingUp className="mx-auto h-6 w-6 text-green-600 mb-1"/>
+               <div className="text-2xl font-bold text-green-600">{totalProgress}%</div>
+               <div className="text-xs text-muted-foreground">Completed</div>
             </div>
           </div>
         </div>
