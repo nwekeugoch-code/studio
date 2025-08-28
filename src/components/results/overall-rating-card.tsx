@@ -2,8 +2,7 @@
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Download, CheckCircle, AlertTriangle, FileQuestion, TrendingUp, Hourglass } from 'lucide-react';
+import { CheckCircle, AlertTriangle, FileQuestion, TrendingUp, Hourglass } from 'lucide-react';
 import type { RatingData, ScoreData, FacilityInfo, AssessmentData } from '@/types';
 import { Progress } from '../ui/progress';
 
@@ -15,7 +14,6 @@ interface OverallRatingCardProps {
   criticalIssuesCount: number;
   improvementsCount: number;
   progress: { [key: string]: number };
-  exportReport: () => void;
 }
 
 export default function OverallRatingCard({
@@ -26,7 +24,6 @@ export default function OverallRatingCard({
   criticalIssuesCount,
   improvementsCount,
   progress,
-  exportReport
 }: OverallRatingCardProps) {
   const totalProgress = Math.round(Object.values(progress).reduce((a, b) => a + b, 0) / Object.keys(progress).length || 0);
 
@@ -94,17 +91,6 @@ export default function OverallRatingCard({
                <div className="text-xs text-muted-foreground">Completed</div>
             </div>
           </div>
-        </div>
-
-        <div className="text-center mt-8">
-          <Button
-            onClick={exportReport}
-            size="lg"
-            className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:shadow-xl transition-shadow"
-          >
-            <Download className="w-5 h-5 mr-2" />
-            Export Complete Assessment Report
-          </Button>
         </div>
       </CardContent>
     </Card>
