@@ -3,7 +3,7 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Download, CheckCircle, AlertTriangle, FileQuestion, BarChart3, TrendingUp, Hourglass } from 'lucide-react';
+import { Download, CheckCircle, AlertTriangle, FileQuestion, TrendingUp, Hourglass } from 'lucide-react';
 import type { RatingData, ScoreData, FacilityInfo, AssessmentData } from '@/types';
 import { Progress } from '../ui/progress';
 
