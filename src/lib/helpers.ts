@@ -61,17 +61,17 @@ export const calculateScores = (cqcDomains: CQCData, assessmentData: AssessmentD
 
 export const getRatingFromScore = (score: number | null): RatingData | null => {
   if (score === null) return null;
-  if (score >= 90) return { rating: 'Outstanding', color: '#059669', icon: Star, description: 'Exceptional, sector-leading performance' };
-  if (score >= 75) return { rating: 'Good', color: '#2563eb', icon: CheckCircle, description: 'Consistent high-quality care, meets all standards' };
-  if (score >= 60) return { rating: 'Requires Improvement', color: '#ea580c', icon: AlertCircle, description: 'Some areas need development to meet standards' };
-  return { rating: 'Inadequate', color: '#dc2626', icon: XCircle, description: 'Significant improvements required, may be in breach of regulations' };
+  if (score >= 88) return { rating: 'Outstanding', color: '#059669', icon: Star, description: 'Exceptional standard of care' };
+  if (score >= 63) return { rating: 'Good', color: '#2563eb', icon: CheckCircle, description: 'Good standard of care' };
+  if (score >= 39) return { rating: 'Requires Improvement', color: '#ea580c', icon: AlertCircle, description: 'Some shortfalls in care quality' };
+  return { rating: 'Inadequate', color: '#dc2626', icon: XCircle, description: 'Significant shortfalls in care quality' };
 };
 
 const getRatingFromDomainScore = (score: number | undefined) => {
     if(score === undefined) return 'Incomplete';
-    if (score >= 90) return 'Outstanding';
-    if (score >= 75) return 'Good';
-    if (score >= 60) return 'Requires Improvement';
+    if (score >= 88) return 'Outstanding';
+    if (score >= 63) return 'Good';
+    if (score >= 39) return 'Requires Improvement';
     return 'Inadequate';
 }
 
