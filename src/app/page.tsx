@@ -7,6 +7,11 @@ import { calculateScores, getRatingFromScore, calculateProgress, exportReport } 
 import { Header } from '@/components/shared/header';
 import AssessmentView from '@/components/assessment/assessment-view';
 import ResultsView from '@/components/results/results-view';
+import { Sidebar, SidebarProvider, SidebarTrigger, SidebarInset, SidebarContent, SidebarHeader } from '@/components/ui/sidebar';
+import { DomainNavigation } from '@/components/assessment/domain-navigation';
+import { FacilityInfoCard } from '@/components/assessment/facility-info-card';
+import { Button } from '@/components/ui/button';
+import { BarChart3 } from 'lucide-react';
 
 export default function CQCAssessmentPro() {
   const [currentDomain, setCurrentDomain] = useState<string>('safe');
@@ -45,36 +50,58 @@ export default function CQCAssessmentPro() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header 
-        showResults={showResults} 
-        onToggleView={() => setShowResults(!showResults)} 
-      />
-
-      <main className="max-w-screen-2xl mx-auto px-4 md:px-6 lg:px-8 py-6 md:py-8">
-        {!showResults ? (
-          <AssessmentView
-            facilityInfo={facilityInfo}
-            setFacilityInfo={setFacilityInfo}
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarContent>
+          <SidebarHeader>
+             <FacilityInfoCard facilityInfo={facilityInfo} setFacilityInfo={setFacilityInfo} />
+          </SidebarHeader>
+          <DomainNavigation
             cqcDomains={cqcDomains}
             progress={progress}
             currentDomain={currentDomain}
             setCurrentDomain={setCurrentDomain}
-            assessmentData={assessmentData}
-            handleAnswer={handleAnswer}
+            showResults={showResults}
+            setShowResults={setShowResults}
           />
-        ) : (
-          <ResultsView
-            facilityInfo={facilityInfo}
-            cqcDomains={cqcDomains}
-            assessmentData={assessmentData}
-            scores={scores}
-            rating={rating}
-            progress={progress}
-            exportReport={handleExport}
-          />
-        )}
-      </main>
-    </div>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset>
+         <Header>
+            <div className="flex items-center gap-2">
+              <SidebarTrigger className="md:hidden" />
+              <Button
+                onClick={() => setShowResults(!showResults)}
+                variant={showResults ? "outline" : "default"}
+                className="transition-all duration-300"
+                size="sm"
+              >
+                <BarChart3 className="w-4 h-4 mr-2" />
+                {showResults ? 'Assessment' : 'View Results'}
+              </Button>
+            </div>
+          </Header>
+        <main className="p-4 md:p-6 lg:p-8 flex-1">
+          {!showResults ? (
+            <AssessmentView
+              cqcDomains={cqcDomains}
+              currentDomain={currentDomain}
+              assessmentData={assessmentData}
+              handleAnswer={handleAnswer}
+            />
+          ) : (
+            <ResultsView
+              facilityInfo={facilityInfo}
+              cqcDomains={cqcDomains}
+              assessmentData={assessmentData}
+              scores={scores}
+              rating={rating}
+              progress={progress}
+              exportReport={handleExport}
+            />
+          )}
+        </main>
+      </SidebarInset>
+    </SidebarProvider>
   );
 }

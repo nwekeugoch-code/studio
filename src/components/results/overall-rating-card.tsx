@@ -32,11 +32,11 @@ export default function OverallRatingCard({
 
   if (!rating || scores.overall === null) {
     return (
-      <Card className="shadow-xl text-center">
-        <CardHeader>
-          <Hourglass className="w-16 h-16 mx-auto text-primary mb-4" />
+      <Card className="text-center">
+        <CardHeader className="p-8">
+          <Hourglass className="w-12 h-12 mx-auto text-primary mb-4" />
           <CardTitle className="text-3xl font-bold">Assessment In Progress</CardTitle>
-          <CardDescription className="text-muted-foreground text-lg">
+          <CardDescription className="text-muted-foreground text-lg mt-2">
             Complete all domains to receive your overall rating.
           </CardDescription>
         </CardHeader>
@@ -56,7 +56,7 @@ export default function OverallRatingCard({
   const { icon: RatingIcon } = rating;
 
   return (
-    <Card className="shadow-xl overflow-hidden">
+    <Card className="overflow-hidden">
       <div className="p-8 text-center text-primary-foreground" style={{ backgroundColor: rating.color }}>
         <RatingIcon className="w-20 h-20 mx-auto mb-4 opacity-90 drop-shadow-lg" />
         <h2 className="text-4xl md:text-5xl font-bold mb-2 drop-shadow-md">{rating.rating}</h2>

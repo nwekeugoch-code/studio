@@ -1,18 +1,15 @@
 'use client';
 
-import { FileText, BarChart3 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import { FileText } from 'lucide-react';
 
 interface HeaderProps {
-  showResults: boolean;
-  onToggleView: () => void;
+  children: React.ReactNode;
 }
 
-export function Header({ showResults, onToggleView }: HeaderProps) {
+export function Header({ children }: HeaderProps) {
   return (
-    <header className="bg-card shadow-sm border-b sticky top-0 z-40">
-      <div className="max-w-screen-2xl mx-auto px-4 md:px-6 lg:px-8">
+    <header className="bg-card/95 backdrop-blur-sm border-b sticky top-0 z-40">
+      <div className="w-full mx-auto px-4 md:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           <div className="flex items-center gap-3 md:gap-4">
             <div className="p-2 md:p-3 bg-primary rounded-lg text-primary-foreground">
@@ -24,15 +21,7 @@ export function Header({ showResults, onToggleView }: HeaderProps) {
             </div>
           </div>
           <div className="flex items-center gap-2 md:gap-4">
-            <Button
-              onClick={onToggleView}
-              variant={showResults ? "outline" : "default"}
-              className="transition-all duration-300"
-              size="sm"
-            >
-              <BarChart3 className="w-4 h-4 mr-2" />
-              {showResults ? 'Assessment' : 'View Results'}
-            </Button>
+            {children}
           </div>
         </div>
       </div>

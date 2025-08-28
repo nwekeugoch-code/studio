@@ -19,11 +19,11 @@ interface QuestionCardProps {
   onAnswer: (answer: Rating, evidence: string, actionPlan: string) => void;
 }
 
-const ratingOptions: { value: Rating; label: string; color: string }[] = [
-  { value: 'outstanding', label: 'Outstanding', color: 'border-green-500 hover:bg-green-50 text-green-700' },
-  { value: 'good', label: 'Good', color: 'border-blue-500 hover:bg-blue-50 text-blue-700' },
-  { value: 'requiresImprovement', label: 'Requires Improvement', color: 'border-orange-500 hover:bg-orange-50 text-orange-700' },
-  { value: 'inadequate', label: 'Inadequate', color: 'border-red-500 hover:bg-red-50 text-red-700' }
+const ratingOptions: { value: Rating; label: string; color: string, bgColor: string }[] = [
+  { value: 'outstanding', label: 'Outstanding', color: 'text-green-700', bgColor: 'bg-green-50 border-green-500' },
+  { value: 'good', label: 'Good', color: 'text-blue-700', bgColor: 'bg-blue-50 border-blue-500' },
+  { value: 'requiresImprovement', label: 'Requires Improvement', color: 'text-orange-700', bgColor: 'bg-orange-50 border-orange-500' },
+  { value: 'inadequate', label: 'Inadequate', color: 'text-red-700', bgColor: 'bg-red-50 border-red-500' }
 ];
 
 export default function QuestionCard({ question, domain, answerData, onAnswer }: QuestionCardProps) {
@@ -49,75 +49,80 @@ export default function QuestionCard({ question, domain, answerData, onAnswer }:
   };
 
   return (
-    <Card className="shadow-lg overflow-hidden">
-      <Accordion type="single" collapsible>
-        <AccordionItem value={question.id} className="border-b-0">
-          <AccordionTrigger className="p-6 text-left hover:no-underline hover:bg-muted/50">
-            <div className="flex-1">
-              <div className="flex items-center gap-3 mb-2">
-                 <Badge style={{ backgroundColor: `${domain.color}20`, color: domain.color }} className="border-none">
-                    {question.category}
-                </Badge>
-                {question.weight === 'critical' && (
-                   <Badge variant="destructive">CRITICAL</Badge>
-                )}
-              </div>
-              <h3 className="text-lg font-semibold text-foreground leading-snug">
-                {question.question}
-              </h3>
-            </div>
-          </AccordionTrigger>
-          <AccordionContent className="px-6 pb-6 bg-muted/30">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="bg-card rounded-lg p-4 border">
-                <h4 className="flex items-center gap-2 mb-2 font-semibold text-primary"><Info className="w-4 h-4" /> Assessment Guidance</h4>
-                <p className="text-sm text-muted-foreground">{question.guidance}</p>
-              </div>
-               <div className="bg-card rounded-lg p-4 border">
-                <h4 className="flex items-center gap-2 mb-2 font-semibold text-primary"><BookOpen className="w-4 h-4" /> Key Lines of Enquiry</h4>
-                 <ul className="space-y-1">
-                    {question.keyLines.map((line, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
-                        <span className="mt-1.5 w-1.5 h-1.5 bg-primary/50 rounded-full shrink-0"></span>
-                        {line}
-                      </li>
-                    ))}
-                 </ul>
-              </div>
-              <div className="bg-card rounded-lg p-4 border md:col-span-2">
-                <h4 className="flex items-center gap-2 mb-2 font-semibold text-primary"><Award className="w-4 h-4" /> Rating Benchmarks</h4>
-                <div className="space-y-1 text-sm text-muted-foreground">
-                  {Object.entries(question.benchmarks).map(([level, description]) => (
-                     <p key={level}>
-                      <span className={cn('font-semibold', {
-                        'text-green-600': level === 'outstanding',
-                        'text-blue-600': level === 'good',
-                        'text-orange-600': level === 'requiresImprovement',
-                        'text-red-600': level === 'inadequate',
-                      })}>
-                        {level.charAt(0).toUpperCase() + level.slice(1).replace('I', ' I')}:
-                      </span> {description}
-                    </p>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
+    <Card className="shadow-md overflow-hidden border">
+       <div className="p-6">
+          <div className="flex items-center gap-3 mb-2">
+              <Badge style={{ backgroundColor: `${domain.color}20`, color: domain.color }} className="border-none font-semibold">
+                {question.category}
+            </Badge>
+            {question.weight === 'critical' && (
+                <Badge variant="destructive">CRITICAL</Badge>
+            )}
+          </div>
+          <h3 className="text-lg font-semibold text-foreground leading-snug">
+            {question.question}
+          </h3>
+        </div>
+      
+      <CardContent className="p-6 pt-0">
+        <Accordion type="single" collapsible className="mb-6 -mx-6 px-6">
+            <AccordionItem value="guidance" className="border-0">
+                 <AccordionTrigger className="text-base py-3 hover:no-underline">
+                    View Guidance & Benchmarks
+                </AccordionTrigger>
+                <AccordionContent className="pt-2">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="bg-muted rounded-lg p-4 border">
+                      <h4 className="flex items-center gap-2 mb-2 font-semibold text-primary"><Info className="w-4 h-4" /> Assessment Guidance</h4>
+                      <p className="text-sm text-muted-foreground">{question.guidance}</p>
+                    </div>
+                    <div className="bg-muted rounded-lg p-4 border">
+                      <h4 className="flex items-center gap-2 mb-2 font-semibold text-primary"><BookOpen className="w-4 h-4" /> Key Lines of Enquiry</h4>
+                      <ul className="space-y-1">
+                          {question.keyLines.map((line, idx) => (
+                            <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
+                              <span className="mt-1.5 w-1.5 h-1.5 bg-primary/50 rounded-full shrink-0"></span>
+                              {line}
+                            </li>
+                          ))}
+                      </ul>
+                    </div>
+                    <div className="bg-muted rounded-lg p-4 border md:col-span-2">
+                      <h4 className="flex items-center gap-2 mb-2 font-semibold text-primary"><Award className="w-4 h-4" /> Rating Benchmarks</h4>
+                      <div className="space-y-1 text-sm text-muted-foreground">
+                        {Object.entries(question.benchmarks).map(([level, description]) => (
+                          <p key={level}>
+                            <span className={cn('font-semibold', {
+                              'text-green-600': level === 'outstanding',
+                              'text-blue-600': level === 'good',
+                              'text-orange-600': level === 'requiresImprovement',
+                              'text-red-600': level === 'inadequate',
+                            })}>
+                              {level.charAt(0).toUpperCase() + level.slice(1).replace('I', ' I')}:
+                            </span> {description}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </AccordionContent>
+            </AccordionItem>
+        </Accordion>
 
-      <CardContent className="p-6 bg-card">
+
         <div className="mb-6">
-          <Label className="text-base font-semibold">Select Rating</Label>
+          <Label className="text-base font-semibold text-foreground">Select Rating</Label>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-2">
             {ratingOptions.map(option => (
               <Button
                 key={option.value}
                 onClick={() => handleRatingSelect(option.value)}
                 variant="outline"
-                className={cn(`h-auto py-3 text-base transition-all border-2`, option.color, {
-                  'bg-primary/10 border-primary shadow-md': answerData?.answer === option.value
-                })}
+                className={cn(`h-auto py-3 text-base transition-all border-2`, 
+                answerData?.answer === option.value 
+                  ? `${option.bgColor} ${option.color} border-primary shadow-md`
+                  : `border-border hover:${option.bgColor}`
+                )}
               >
                 {option.label}
               </Button>
@@ -134,7 +139,7 @@ export default function QuestionCard({ question, domain, answerData, onAnswer }:
                 value={evidence}
                 onChange={handleEvidenceChange}
                 placeholder="Document your evidence, observations, and supporting information..."
-                className="mt-2 w-full p-3 border-2 rounded-lg resize-y min-h-[120px] focus-visible:ring-primary/50"
+                className="mt-2 w-full p-3 border rounded-lg resize-y min-h-[120px] focus-visible:ring-primary/50"
               />
             </div>
             
@@ -148,7 +153,7 @@ export default function QuestionCard({ question, domain, answerData, onAnswer }:
                   value={actionPlan}
                   onChange={handleActionPlanChange}
                   placeholder="Outline specific actions, timelines, and responsible parties for improvement..."
-                  className="mt-2 w-full p-3 border-2 rounded-lg resize-y min-h-[120px] focus-visible:ring-orange-500/50 border-orange-500/50"
+                  className="mt-2 w-full p-3 border rounded-lg resize-y min-h-[120px] focus-visible:ring-orange-500/50"
                 />
               </div>
             )}

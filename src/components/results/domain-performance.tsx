@@ -4,6 +4,7 @@ import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import type { CQCData, ScoreData } from '@/types';
+import { cn } from '@/lib/utils';
 
 interface DomainPerformanceProps {
   cqcDomains: CQCData;
@@ -24,7 +25,7 @@ export default function DomainPerformance({ cqcDomains, scores }: DomainPerforma
   const hasScores = domainScores.some(d => d.score !== undefined);
 
   return (
-    <Card className="shadow-lg">
+    <Card>
       <CardHeader>
         <CardTitle className="text-2xl">Domain Performance</CardTitle>
         {!hasScores && (
@@ -46,7 +47,7 @@ export default function DomainPerformance({ cqcDomains, scores }: DomainPerforma
               </div>
               {domain.score !== undefined ? (
                 <div className="flex items-center gap-4">
-                  <Progress value={domain.score} className="h-2 flex-1" indicatorColor={`bg-[${domain.color}]`} />
+                  <Progress value={domain.score} className="h-2 flex-1" indicatorClassName={cn(`bg-[${domain.color}]`)} />
                   <div className="text-lg font-bold" style={{ color: domain.color }}>
                     {domain.score}%
                   </div>
