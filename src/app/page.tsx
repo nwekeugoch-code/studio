@@ -17,14 +17,14 @@ export default function CQCAssessmentPro() {
   const [currentDomain, setCurrentDomain] = useState<string>('safe');
   const [assessmentData, setAssessmentData] = useState<AssessmentData>({});
   const [facilityInfo, setFacilityInfo] = useState<FacilityInfo>({
-    name: 'Sunshine Care Home',
-    type: 'Residential Care',
-    bedCount: '50',
-    manager: 'Jane Doe',
-    registrationNumber: 'CQC123456789',
-    address: '123 Health St, Wellness Town, UK',
-    phone: '01234 567890',
-    email: 'manager@sunshinecare.com'
+    name: '',
+    type: '',
+    bedCount: '',
+    manager: '',
+    registrationNumber: '',
+    address: '',
+    phone: '',
+    email: ''
   });
   const [showResults, setShowResults] = useState(false);
 
@@ -73,7 +73,7 @@ export default function CQCAssessmentPro() {
               <Button
                 onClick={() => setShowResults(!showResults)}
                 variant={showResults ? "outline" : "default"}
-                className="transition-all duration-300"
+                className="transition-all duration-300 whitespace-nowrap"
                 size="sm"
               >
                 <BarChart3 className="w-4 h-4 mr-2" />

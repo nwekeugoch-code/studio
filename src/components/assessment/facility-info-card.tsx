@@ -46,11 +46,11 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
             <Building className="w-6 h-6" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-foreground truncate">{facilityInfo.name}</h2>
-            <p className="text-sm text-muted-foreground">{facilityInfo.manager}</p>
+            <h2 className="text-lg font-bold text-foreground truncate">{facilityInfo.name || 'Facility Name'}</h2>
+            <p className="text-sm text-muted-foreground">{facilityInfo.manager || 'Manager Name'}</p>
           </div>
         </div>
-        <Sheet onOpenChange={(open) => !open && handleSave() }>
+        <Sheet onOpenChange={(open) => { if (!open) handleSave() } }>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" className="text-muted-foreground flex-shrink-0">
                 <Pencil className="w-4 h-4"/>
