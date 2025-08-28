@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Building, Pencil } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -12,6 +12,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
+  SheetClose,
 } from "@/components/ui/sheet"
 import { Button } from '@/components/ui/button';
 
@@ -22,10 +23,20 @@ interface FacilityInfoCardProps {
 }
 
 export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfoCardProps) {
+  const [localFacilityInfo, setLocalFacilityInfo] = useState<FacilityInfo>(facilityInfo);
+
+  useEffect(() => {
+    setLocalFacilityInfo(facilityInfo);
+  }, [facilityInfo]);
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFacilityInfo(prev => ({ ...prev, [name]: value }));
+    setLocalFacilityInfo(prev => ({ ...prev, [name]: value }));
   };
+  
+  const handleSave = () => {
+    setFacilityInfo(localFacilityInfo);
+  }
 
   return (
     <>
@@ -39,7 +50,7 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
             <p className="text-sm text-muted-foreground">{facilityInfo.manager}</p>
           </div>
         </div>
-        <Sheet>
+        <Sheet onOpenChange={(open) => !open && handleSave() }>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" className="text-muted-foreground flex-shrink-0">
                 <Pencil className="w-4 h-4"/>
@@ -50,7 +61,7 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
             <SheetHeader>
               <SheetTitle>Facility Information</SheetTitle>
               <SheetDescription>
-                Update the details for the facility being assessed.
+                Update the details for the facility being assessed. Click close to save changes.
               </SheetDescription>
             </SheetHeader>
             <div className="space-y-4 py-4">
@@ -60,7 +71,7 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
                   id="name"
                   name="name"
                   type="text"
-                  value={facilityInfo.name}
+                  value={localFacilityInfo.name}
                   onChange={handleInputChange}
                   placeholder="Enter facility name"
                   className="mt-1"
@@ -72,7 +83,7 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
                   id="manager"
                   name="manager"
                   type="text"
-                  value={facilityInfo.manager}
+                  value={localFacilityInfo.manager}
                   onChange={handleInputChange}
                   placeholder="Enter manager name"
                   className="mt-1"
@@ -84,7 +95,7 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
                   id="type"
                   name="type"
                   type="text"
-                  value={facilityInfo.type}
+                  value={localFacilityInfo.type}
                   onChange={handleInputChange}
                   placeholder="e.g., Residential Care"
                   className="mt-1"
@@ -96,7 +107,7 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
                   id="bedCount"
                   name="bedCount"
                   type="text"
-                  value={facilityInfo.bedCount}
+                  value={localFacilityInfo.bedCount}
                   onChange={handleInputChange}
                   placeholder="e.g., 50"
                   className="mt-1"
@@ -108,7 +119,7 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
                   id="registrationNumber"
                   name="registrationNumber"
                   type="text"
-                  value={facilityInfo.registrationNumber}
+                  value={localFacilityInfo.registrationNumber}
                   onChange={handleInputChange}
                   placeholder="e.g., CQC123456"
                   className="mt-1"
@@ -120,7 +131,7 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
                   id="address"
                   name="address"
                   type="text"
-                  value={facilityInfo.address}
+                  value={localFacilityInfo.address}
                   onChange={handleInputChange}
                   placeholder="Enter full address"
                   className="mt-1"
@@ -132,7 +143,7 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
                   id="phone"
                   name="phone"
                   type="text"
-                  value={facilityInfo.phone}
+                  value={localFacilityInfo.phone}
                   onChange={handleInputChange}
                   placeholder="e.g., 01234 567890"
                   className="mt-1"
@@ -144,13 +155,16 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
                   id="email"
                   name="email"
                   type="email"
-                  value={facilityInfo.email}
+                  value={localFacilityInfo.email}
                   onChange={handleInputChange}
                   placeholder="e.g., manager@facility.com"
                   className="mt-1"
                 />
               </div>
             </div>
+             <SheetClose asChild>
+                <Button onClick={handleSave} className="w-full">Save Changes</Button>
+            </SheetClose>
           </SheetContent>
         </Sheet>
       </div>
