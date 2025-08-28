@@ -50,7 +50,7 @@ export default function QuestionCard({ question, domain, answerData, onAnswer }:
 
   return (
     <Card className="shadow-md overflow-hidden border">
-       <div className="p-6">
+       <div className="p-4 md:p-6">
           <div className="flex items-center gap-3 mb-2">
               <Badge style={{ backgroundColor: `${domain.color}20`, color: domain.color }} className="border-none font-semibold">
                 {question.category}
@@ -59,15 +59,15 @@ export default function QuestionCard({ question, domain, answerData, onAnswer }:
                 <Badge variant="destructive">CRITICAL</Badge>
             )}
           </div>
-          <h3 className="text-lg font-semibold text-foreground leading-snug">
+          <h3 className="text-base md:text-lg font-semibold text-foreground leading-snug">
             {question.question}
           </h3>
         </div>
       
-      <CardContent className="p-6 pt-0">
-        <Accordion type="single" collapsible className="mb-6 -mx-6 px-6">
+      <CardContent className="p-4 md:p-6 pt-0">
+        <Accordion type="single" collapsible className="mb-6 -mx-4 md:-mx-6 px-4 md:px-6">
             <AccordionItem value="guidance" className="border-0">
-                 <AccordionTrigger className="text-base py-3 hover:no-underline">
+                 <AccordionTrigger className="text-sm md:text-base py-3 hover:no-underline">
                     View Guidance & Benchmarks
                 </AccordionTrigger>
                 <AccordionContent className="pt-2">
@@ -118,7 +118,7 @@ export default function QuestionCard({ question, domain, answerData, onAnswer }:
                 key={option.value}
                 onClick={() => handleRatingSelect(option.value)}
                 variant="outline"
-                className={cn(`h-auto py-3 text-base transition-all border-2`, 
+                className={cn(`h-auto py-3 text-sm md:text-base transition-all border-2`, 
                 answerData?.answer === option.value 
                   ? `${option.bgColor} ${option.color} border-primary shadow-md`
                   : `border-border hover:${option.bgColor}`

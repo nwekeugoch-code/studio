@@ -81,7 +81,7 @@ export default function CQCAssessmentPro() {
               </Button>
             </div>
           </Header>
-        <main className="p-4 md:p-6 lg:p-8 flex-1">
+        <main className="p-4 md:p-6 flex-1">
           {!showResults ? (
             <AssessmentView
               cqcDomains={cqcDomains}

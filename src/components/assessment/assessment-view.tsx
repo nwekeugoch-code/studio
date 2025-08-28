@@ -23,17 +23,17 @@ export default function AssessmentView({
 
   return (
     <div className="w-full max-w-5xl mx-auto">
-      <div className="mb-8">
-        <div className="flex items-center gap-4">
+      <div className="mb-6 md:mb-8">
+        <div className="flex items-center gap-3 md:gap-4">
            <div className="p-3 rounded-lg flex-shrink-0" style={{ backgroundColor: `${activeDomain.color}20` }}>
-              <ActiveIcon className="w-8 h-8" style={{ color: activeDomain.color }} />
+              <ActiveIcon className="w-6 h-6 md:w-8 md:h-8" style={{ color: activeDomain.color }} />
             </div>
             <div>
-              <h1 className="text-3xl font-bold tracking-tight">{activeDomain.title}</h1>
-              <p className="text-muted-foreground">{activeDomain.subtitle}</p>
+              <h1 className="text-2xl md:text-3xl font-bold tracking-tight">{activeDomain.title}</h1>
+              <p className="text-sm md:text-base text-muted-foreground">{activeDomain.subtitle}</p>
             </div>
         </div>
-        <p className="text-foreground/80 mt-4">
+        <p className="text-foreground/80 mt-4 text-sm md:text-base">
           {activeDomain.description}
         </p>
       </div>
