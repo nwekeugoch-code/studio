@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { Building, Pencil } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import type { FacilityInfo } from '@/types';
@@ -92,6 +91,18 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
                 />
               </div>
                <div>
+                <Label htmlFor="bedCount" className="text-sm font-semibold">Bed Count</Label>
+                <Input
+                  id="bedCount"
+                  name="bedCount"
+                  type="text"
+                  value={facilityInfo.bedCount}
+                  onChange={handleInputChange}
+                  placeholder="e.g., 50"
+                  className="mt-1"
+                />
+              </div>
+               <div>
                 <Label htmlFor="registrationNumber" className="text-sm font-semibold">Registration No.</Label>
                 <Input
                   id="registrationNumber"
@@ -112,6 +123,30 @@ export function FacilityInfoCard({ facilityInfo, setFacilityInfo }: FacilityInfo
                   value={facilityInfo.address}
                   onChange={handleInputChange}
                   placeholder="Enter full address"
+                  className="mt-1"
+                />
+              </div>
+              <div>
+                <Label htmlFor="phone" className="text-sm font-semibold">Phone Number</Label>
+                <Input
+                  id="phone"
+                  name="phone"
+                  type="text"
+                  value={facilityInfo.phone}
+                  onChange={handleInputChange}
+                  placeholder="e.g., 01234 567890"
+                  className="mt-1"
+                />
+              </div>
+              <div>
+                <Label htmlFor="email" className="text-sm font-semibold">Email Address</Label>
+                <Input
+                  id="email"
+                  name="email"
+                  type="email"
+                  value={facilityInfo.email}
+                  onChange={handleInputChange}
+                  placeholder="e.g., manager@facility.com"
                   className="mt-1"
                 />
               </div>
