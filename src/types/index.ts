@@ -56,7 +56,7 @@ export interface AssessmentData {
 }
 
 export interface ScoreData {
-  overall: number;
+  overall: number | null;
   domains: { [key: string]: number };
 }
 

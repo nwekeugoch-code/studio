@@ -1,13 +1,14 @@
 'use client';
 
 import React from 'react';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Download, CheckCircle, AlertTriangle, FileQuestion, BarChart3, TrendingUp } from 'lucide-react';
+import { Download, CheckCircle, AlertTriangle, FileQuestion, BarChart3, TrendingUp, Hourglass } from 'lucide-react';
 import type { RatingData, ScoreData, FacilityInfo, AssessmentData } from '@/types';
+import { Progress } from '../ui/progress';
 
 interface OverallRatingCardProps {
-  rating: RatingData;
+  rating: RatingData | null;
   scores: ScoreData;
   facilityInfo: FacilityInfo;
   assessmentData: AssessmentData;
@@ -27,8 +28,32 @@ export default function OverallRatingCard({
   progress,
   exportReport
 }: OverallRatingCardProps) {
-  const { icon: RatingIcon } = rating;
   const totalProgress = Math.round(Object.values(progress).reduce((a, b) => a + b, 0) / Object.keys(progress).length || 0);
+
+  if (!rating || scores.overall === null) {
+    return (
+      <Card className="shadow-xl text-center">
+        <CardHeader>
+          <Hourglass className="w-16 h-16 mx-auto text-primary mb-4" />
+          <CardTitle className="text-3xl font-bold">Assessment In Progress</CardTitle>
+          <CardDescription className="text-muted-foreground text-lg">
+            Complete all domains to receive your overall rating.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4 px-8 pb-8">
+           <div className="flex items-center gap-4 w-full max-w-md mx-auto">
+              <Progress value={totalProgress} className="h-3 flex-1" />
+              <div className="text-xl font-bold text-primary">
+                {totalProgress}%
+              </div>
+            </div>
+          <p className="text-sm font-semibold text-primary mt-2">Overall Progress</p>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  const { icon: RatingIcon } = rating;
 
   return (
     <Card className="shadow-xl overflow-hidden">

@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import type { AssessmentData, FacilityInfo, Rating, RatingData, ScoreData } from '@/types';
 import { cqcDomains } from '@/data/cqc-data';
-import { calculateOverallScore, getRatingFromScore, calculateProgress, exportReport } from '@/lib/helpers';
+import { calculateScores, getRatingFromScore, calculateProgress, exportReport } from '@/lib/helpers';
 import { Header } from '@/components/shared/header';
 import AssessmentView from '@/components/assessment/assessment-view';
 import ResultsView from '@/components/results/results-view';
@@ -24,8 +24,8 @@ export default function CQCAssessmentPro() {
   const [showResults, setShowResults] = useState(false);
 
   const progress = useMemo(() => calculateProgress(cqcDomains, assessmentData), [assessmentData]);
-  const scores: ScoreData | null = useMemo(() => calculateOverallScore(cqcDomains, assessmentData), [assessmentData]);
-  const rating: RatingData | null = useMemo(() => scores ? getRatingFromScore(scores.overall) : null, [scores]);
+  const scores: ScoreData = useMemo(() => calculateScores(cqcDomains, assessmentData), [assessmentData]);
+  const rating: RatingData | null = useMemo(() => getRatingFromScore(scores.overall), [scores]);
   
   const handleAnswer = (questionId: string, answer: Rating, evidence: string, actionPlan: string) => {
     setAssessmentData(prev => ({
@@ -41,7 +41,7 @@ export default function CQCAssessmentPro() {
   };
 
   const handleExport = () => {
-    exportReport(facilityInfo, scores, rating, assessmentData);
+    exportReport(facilityInfo, scores, rating, assessmentData, cqcDomains);
   };
 
   return (
