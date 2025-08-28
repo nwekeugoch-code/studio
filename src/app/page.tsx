@@ -72,12 +72,12 @@ export default function CQCAssessmentPro() {
               <SidebarTrigger className="md:hidden" />
               <Button
                 onClick={() => setShowResults(!showResults)}
-                variant={showResults ? "outline" : "default"}
+                variant="outline"
                 className="transition-all duration-300 whitespace-nowrap"
                 size="sm"
               >
                 <BarChart3 className="w-4 h-4 mr-2" />
-                {showResults ? 'Assessment' : 'View Results'}
+                {showResults ? 'Go to Assessment' : 'View Results'}
               </Button>
             </div>
           </Header>
