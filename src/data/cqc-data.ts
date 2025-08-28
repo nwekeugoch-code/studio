@@ -1,3 +1,4 @@
+
 import { Shield, Target, Heart, Users, TrendingUp } from 'lucide-react';
 import type { CQCData } from '@/types';
 
@@ -18,7 +19,6 @@ export const cqcDomains: CQCData = {
           'Duty of candour records, evidence of learning and improvement from safety events, incidents, and near misses.',
           'Feedback from people using services, staff surveys, and whistleblowing reports.',
         ],
-        outstandingReference: 'Outstanding would demonstrate a proactive, positive culture where concerns are consistently listened to, thoroughly investigated, and lessons are learned and embedded to prevent future harm.',
       },
       {
         id: 'safe-2',
@@ -29,7 +29,6 @@ export const cqcDomains: CQCData = {
           'Records of referral, transfer, or transition of care, multi-disciplinary team meeting records.',
           'People’s care records or clinical records, policies and processes aligned with partners for shared learning.',
         ],
-        outstandingReference: 'Outstanding indicates seamless, collaborative, and proactively managed transitions, ensuring continuity of care and safety across people\'s journeys.',
       },
       {
         id: 'safe-3',
@@ -40,7 +39,6 @@ export const cqcDomains: CQCData = {
           'Safeguarding policies, records, and training; Mental Capacity Act (MCA) records and training; Deprivation of Liberty Safeguards (DoLS) and Court of Protection records.',
           'Evidence of immediate action to keep people safe and collaborative working with partners.',
         ],
-        outstandingReference: 'Outstanding shows a strong understanding of safeguarding, effective systems, and a commitment to upholding human rights and protecting people from abuse and neglect.',
       },
       {
         id: 'safe-4',
@@ -51,7 +49,6 @@ export const cqcDomains: CQCData = {
           'People’s care records or clinical records, records of restrictive practice, risk assessments (person-centred, proportionate, regularly reviewed).',
           'Evidence of balanced and proportionate approaches to risk, respecting choices.',
         ],
-        outstandingReference: 'Outstanding demonstrates holistic risk management, enabling people to make informed choices while ensuring safety and supportive care.',
       },
       {
         id: 'safe-5',
@@ -61,7 +58,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'Observation of the care environment, equipment, staff practice; equipment maintenance and calibration records; health and safety risk assessments; business continuity plans.',
         ],
-        outstandingReference: 'Outstanding ensures meticulous detection and control of environmental risks, with facilities, equipment, and technology consistently supporting safe care.',
       },
       {
         id: 'safe-6',
@@ -72,7 +68,6 @@ export const cqcDomains: CQCData = {
           'Recruitment records, staff vacancy and turnover rates, staff records (appraisal, training, development, competency), staffing levels and skill mix records.',
           'Evidence of training in communication with people with learning disabilities and autistic people.',
         ],
-        outstandingReference: 'Outstanding ensures sufficient numbers of qualified, skilled, and experienced staff, effectively supported and developed to provide safe, individualised care.',
       },
       {
         id: 'safe-7',
@@ -82,7 +77,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'Infection prevention and control policies, audits, and action plans; cleanliness and hygiene records for premises and equipment.',
         ],
-        outstandingReference: 'Outstanding reflects an effective approach to assessing and managing infection risks, with prompt detection and control, and appropriate sharing of concerns.',
       },
       {
         id: 'safe-8',
@@ -93,7 +87,6 @@ export const cqcDomains: CQCData = {
           'Medicines audits, action plans, and reviews; records of administration and dispensing medicines; people’s care records or clinical records; STOMP and STAMP records.',
           'Evidence of appropriate involvement of people in decisions about their medicines.',
         ],
-        outstandingReference: 'Outstanding ensures medicines and treatments are safe, meet individual needs, capacities, and preferences, with people actively involved in planning and changes.',
       },
     ],
   },
@@ -113,7 +106,6 @@ export const cqcDomains: CQCData = {
           'Assessments and records of meeting needs under the Equality Act 2010; assessments and/or best interest decisions under the MCA; clinical tools to assess pain and monitor risk; people’s care records or clinical records.',
           'Evidence of collaboration with people in assessing needs and routine reviews.',
         ],
-        outstandingReference: 'Outstanding maximises the effectiveness of care by thoroughly assessing and reviewing health, care, wellbeing, and communication needs with people.',
       },
       {
         id: 'effective-2',
@@ -123,7 +115,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'Food and fluid charts, people’s care records or clinical records, quality improvement activity records, up-to-date national legislation and evidence-based good practice standards.',
         ],
-        outstandingReference: 'Outstanding ensures care and treatment are planned and delivered with people, in line with legislation and current evidence-based good practice and standards, promoting innovation.',
       },
       {
         id: 'effective-3',
@@ -133,7 +124,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'Information sharing and transfer of records across or between services; multi-disciplinary team meeting records; people’s care records or clinical records.',
         ],
-        outstandingReference: 'Outstanding demonstrates effective collaboration across teams and services, ensuring people only need to tell their story once by sharing needs assessments for continuity of care.',
       },
       {
         id: 'effective-4',
@@ -143,7 +133,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'Activities lists, annual health checks or screening records, hospital passports, people’s care records or clinical records.',
         ],
-        outstandingReference: 'Outstanding empowers and supports people to manage their own health and wellbeing, make healthier choices, and proactively prevent deterioration.',
       },
       {
         id: 'effective-5',
@@ -153,7 +142,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'People\'s care records or clinical records, provider-led audits and action plans, clinical outcomes, benchmarking data, quality of life outcomes.',
         ],
-        outstandingReference: 'Outstanding involves routinely monitoring people’s care and treatment to continuously improve it, ensuring consistently positive outcomes that meet both clinical and personal expectations.',
       },
       {
         id: 'effective-6',
@@ -163,7 +151,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'Consent policies, capacity assessments, best interest meetings and evidence of power of attorney, people’s care records/clinical records.',
         ],
-        outstandingReference: 'Outstanding ensures people understand their rights around consent, which are consistently respected when delivering person-centred care and treatment.',
       },
     ],
   },
@@ -182,7 +169,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'Observation of staff practice and culture, the care environment, feedback from people using services, staff feedback, commissioner feedback.',
         ],
-        outstandingReference: 'Outstanding consistently demonstrates kindness, empathy, and compassion, respecting privacy and dignity for both people using services and colleagues.',
       },
       {
         id: 'caring-2',
@@ -192,7 +178,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'People\'s care records or clinical records reflecting individual needs and preferences; evidence of meeting personal, cultural, social, and religious needs; communication support plans.',
         ],
-        outstandingReference: 'Outstanding ensures people are treated as individuals, with care, support, and treatment tailored to their unique needs, preferences, strengths, and protected characteristics.',
       },
       {
         id: 'caring-3',
@@ -202,7 +187,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'People’s care records or clinical records, evidence of access to community/activities, specialist/adaptive equipment provision, records of decision-making support.',
         ],
-        outstandingReference: 'Outstanding actively promotes people’s independence, ensuring they know their rights and have choice and control over their care, treatment, and wellbeing.',
       },
       {
         id: 'caring-4',
@@ -212,7 +196,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'People’s care records or clinical records, evidence of staff communication and observation skills, use of appropriate tools and technology to recognise urgent needs.',
         ],
-        outstandingReference: 'Outstanding involves listening to and understanding people’s immediate needs, views, and wishes, and responding quickly to minimise discomfort, concern, or distress.',
       },
       {
         id: 'caring-5',
@@ -222,7 +205,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'Mechanisms to monitor, improve, and promote staff safety and wellbeing; staff management policies; staff sickness, vacancy, and turnover rates; staff feedback mechanisms.',
         ],
-        outstandingReference: 'Outstanding demonstrates care for and promotion of staff wellbeing, enabling them to consistently deliver person-centred care through an inclusive, listening culture and timely support.',
       },
     ],
   },
@@ -241,7 +223,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'People’s care records or clinical records reflecting physical, mental, emotional, and social needs; evidence of involvement in care planning and decision-making; reasonable adjustments records.',
         ],
-        outstandingReference: 'Outstanding ensures people are at the centre of their care and treatment choices, partnering with them to respond to their changing needs and provide appropriate, accessible care.',
       },
       {
         id: 'responsive-2',
@@ -251,7 +232,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'Arrangements to ensure continuity of care, people’s care records or clinical records, commissioner and other system partner feedback.',
         ],
-        outstandingReference: 'Outstanding reflects an understanding of diverse health and care needs, delivering joined-up, flexible care that supports choice and continuity.',
       },
       {
         id: 'responsive-3',
@@ -261,7 +241,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'Arrangements for explaining fees clearly; identifying people’s communication preferences; information sharing with people; meeting the Accessible Information Standard.',
         ],
-        outstandingReference: 'Outstanding ensures appropriate, accurate, and up-to-date information is provided in formats tailored to individual needs, supporting rights and choices.',
       },
       {
         id: 'responsive-4',
@@ -271,7 +250,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'Collecting people’s feedback, taking action, and sharing learning records; complaints records and outcomes; improvement plans and audits; advocacy and support service records.',
         ],
-        outstandingReference: 'Outstanding makes it easy for people to share feedback and complaints, actively involving them in decisions and demonstrating that changes have been made as a result.',
       },
       {
         id: 'responsive-5',
@@ -281,7 +259,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'People\'s care records or clinical records; provider-led audits of processes; records and risk assessments about accessible facilities and premises.',
         ],
-        outstandingReference: 'Outstanding ensures everyone can access the care, support, and treatment they need when they need it, actively addressing discrimination and inequality.',
       },
       {
         id: 'responsive-6',
@@ -291,7 +268,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'People’s care records or clinical records; improvement plans and audits; data on demographics and inequalities.',
         ],
-        outstandingReference: 'Outstanding actively seeks and responds to information about people likely to experience inequality, tailoring care to promote equality in experience and outcomes.',
       },
       {
         id: 'responsive-7',
@@ -301,7 +277,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'DNACPR (Do Not Attempt Cardiopulmonary Resuscitation) and ReSPECT (Recommended Summary Plan for Emergency Care and Treatment) decisions; end-of-life care planning; people\'s care records or clinical records.',
         ],
-        outstandingReference: 'Outstanding supports people to plan for important life changes, including end-of-life, enabling informed decisions about their future.',
       },
     ],
   },
@@ -320,7 +295,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'Business plans, equality, diversity, and inclusion (EDI) policies, monitoring service objectives, vision, aims, and strategy documents.',
         ],
-        outstandingReference: 'Outstanding demonstrates a shared vision, strategy, and culture based on transparency, equity, equality, human rights, diversity, and inclusion, effectively meeting community needs.',
       },
       {
         id: 'wellled-2',
@@ -330,7 +304,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'Evidence of compliance with Fit and Proper Person Requirements (FPPR); leadership development and training records; recruitment and induction records; registered manager status and changes.',
         ],
-        outstandingReference: 'Outstanding showcases inclusive leaders at all levels with the skills, knowledge, experience, and credibility to lead effectively, embodying the organisation\'s culture and values with integrity and openness.',
       },
       {
         id: 'wellled-3',
@@ -340,7 +313,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'Whistleblowing records, mechanisms for seeking and responding to staff feedback, records of incident investigations, evidence of apologies and learning.',
         ],
-        outstandingReference: 'Outstanding creates a positive culture where people feel empowered to speak up, with their voices heard, and concerns investigated sensitively and acted upon for learning and improvement.',
       },
       {
         id: 'wellled-4',
@@ -350,7 +322,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'Equality, diversity, and inclusion policies and training; flexible working arrangements; reasonable adjustments and assistive technology for staff; records of incidents towards staff; workforce or EDI strategy and associated objectives and action plans.',
         ],
-        outstandingReference: 'Outstanding values diversity, striving for an inclusive and fair culture by continuously improving equality and equity for all staff and actively preventing bullying and harassment.',
       },
       {
         id: 'wellled-5',
@@ -361,7 +332,6 @@ export const cqcDomains: CQCData = {
           'Business continuity plans and risk register; governance arrangements and organisational structure (roles and responsibilities); information security, data protection, and GDPR arrangements; quality management systems and reporting; workforce planning; Data Security and Protection Toolkit (DSPT) compliance.',
           'Digital record systems are specifically considered under this quality statement.',
         ],
-        outstandingReference: 'Outstanding has clear responsibilities, roles, systems of accountability, and good governance to deliver high-quality, sustainable care, acting on information about risk, performance, and outcomes.',
       },
       {
         id: 'wellled-6',
@@ -371,7 +341,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'Examples of sharing learning and best practice; records of collaboration; Trusted Assessors/Discharge to Assess schemes; commissioner and other system partner feedback.',
         ],
-        outstandingReference: 'Outstanding demonstrates an understanding of the duty to collaborate and work in partnership, ensuring services work seamlessly for people and sharing information and learning for continuous improvement.',
       },
       {
         id: 'wellled-7',
@@ -381,7 +350,6 @@ export const cqcDomains: CQCData = {
         vitalData: [
           'Evidence of embedding learning and making improvements; evidence of engagement in innovation initiatives; research participation records.',
         ],
-        outstandingReference: 'Outstanding focuses on continuous learning, innovation, and improvement across the organisation and local system, encouraging creative ways to deliver equality of experience, outcome, and quality of life.',
       },
       {
         id: 'wellled-8',
@@ -392,8 +360,9 @@ export const cqcDomains: CQCData = {
           'Staff awareness and education records, carbon reduction plans (travel, medicines, supply chain), health promotion and prevention initiatives, estates and facilities measures (energy saving, waste reduction), efficient service delivery records.',
           'Note: This quality statement is currently assessed in NHS trusts at trust level only and is under development for other service types, with wider changes planned for the second half of 2025/26.',
         ],
-        outstandingReference: 'Outstanding would demonstrate a deep understanding of environmental impact and proactive efforts to reduce it, embedding net-zero care principles in planning and delivery.',
       },
     ],
   },
 };
+
+    

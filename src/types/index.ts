@@ -1,3 +1,4 @@
+
 import type { LucideIcon } from 'lucide-react';
 
 export interface QualityStatement {
@@ -6,7 +7,6 @@ export interface QualityStatement {
   statement: string;
   evidenceCategories: string[];
   vitalData: string[];
-  outstandingReference: string;
 }
 
 export interface Domain {
@@ -58,3 +58,5 @@ export interface RatingData {
   icon: LucideIcon;
   description: string;
 }
+
+    

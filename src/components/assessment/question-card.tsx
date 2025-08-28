@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -7,7 +8,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { BookOpen, Info, Award, ShieldQuestion } from 'lucide-react';
+import { BookOpen, ShieldQuestion } from 'lucide-react';
 import type { QualityStatement, Domain, AssessmentAnswer, Rating } from '@/types';
 import { AiSuggestions } from './ai-suggestions';
 import { cn } from '@/lib/utils';
@@ -91,10 +92,6 @@ export default function QuestionCard({ question, domain, answerData, onAnswer }:
                           ))}
                       </ul>
                     </div>
-                    <div className="bg-muted rounded-lg p-4 border md:col-span-2">
-                      <h4 className="flex items-center gap-2 mb-2 font-semibold text-primary"><Award className="w-4 h-4" /> 'Outstanding' Reference</h4>
-                      <p className="text-sm text-muted-foreground">{question.outstandingReference}</p>
-                    </div>
                   </div>
                 </AccordionContent>
             </AccordionItem>
@@ -154,3 +151,5 @@ export default function QuestionCard({ question, domain, answerData, onAnswer }:
     </Card>
   );
 }
+
+    
