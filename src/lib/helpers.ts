@@ -90,14 +90,23 @@ export const exportReport = (
   // ==== HEADER ====
   doc.setFontSize(20);
   doc.setFont('helvetica', 'bold');
-  doc.text('CQC Inspection Report', doc.internal.pageSize.width / 2, yPos, { align: 'center' });
+  doc.text('CQC Compliance Report', doc.internal.pageSize.width / 2, yPos, { align: 'center' });
   yPos += 15;
+  
+  // Placeholder for logo
+  doc.setDrawColor(200);
+  doc.rect(14, yPos - 10, 30, 20);
+  doc.setFontSize(8)
+  doc.setTextColor(150);
+  doc.text('Your Logo', 29, yPos, { align: 'center' });
+  doc.setTextColor(0);
+
 
   // ==== FACILITY DETAILS ====
   doc.setFontSize(12);
   doc.setFont('helvetica', 'bold');
-  doc.text('Provider Details', 14, yPos);
-  yPos += 7;
+  doc.text('Provider Details', 14, yPos + 15);
+  yPos += 22;
   doc.setFont('helvetica', 'normal');
   const facilityDetails = [
       ['Facility Name:', facilityInfo.name || 'Not provided'],

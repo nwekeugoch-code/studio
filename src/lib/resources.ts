@@ -1,4 +1,3 @@
-
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { cqcDomains } from '@/data/cqc-data';
@@ -155,3 +154,37 @@ export const generateFullAssessmentTemplate = () => {
 
     doc.save('CQC_Full_Assessment_Template.pdf');
 };
+
+export const generateIncidentLogTemplate = () => {
+    const { doc } = generatePdfScaffold(
+        'Incident Log Template',
+        'Use this log to record all incidents, near misses, and safety events. This documentation is vital for demonstrating a learning culture.'
+    );
+
+    autoTable(doc, {
+        head: [['Date of Incident', 'Type (Incident/Near Miss)', 'Description of Event', 'Immediate Action Taken', 'Lessons Learned & Follow-up']],
+        body: Array(15).fill(['', '', '', '', '']),
+        startY: (doc as any).lastAutoTable.finalY + 10,
+        theme: 'grid',
+        styles: { cellPadding: 3, minCellHeight: 20 },
+    });
+    
+    doc.save('Incident_Log_Template.pdf');
+}
+
+export const generateStaffTrainingTemplate = () => {
+    const { doc } = generatePdfScaffold(
+        'Staff Training Tracker',
+        'Use this tracker to monitor mandatory and supplementary training for all staff members. This is key for demonstrating a safe and effective workforce.'
+    );
+
+    autoTable(doc, {
+        head: [['Staff Name', 'Role', 'Training Course', 'Date Completed', 'Expiry Date', 'Competency Assessed (Y/N)']],
+        body: Array(15).fill(['', '', '', '', '', '']),
+        startY: (doc as any).lastAutoTable.finalY + 10,
+        theme: 'grid',
+        styles: { cellPadding: 3, minCellHeight: 15 },
+    });
+
+    doc.save('Staff_Training_Tracker.pdf');
+}
