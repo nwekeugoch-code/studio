@@ -4,7 +4,6 @@ import { cqcDomains } from '@/data/cqc-data';
 
 const generatePdfScaffold = (title: string, subtitle: string) => {
     const doc = new jsPDF();
-    const pageHeight = doc.internal.pageSize.height;
     let yPos = 20;
 
     doc.setFontSize(20);
@@ -20,9 +19,9 @@ const generatePdfScaffold = (title: string, subtitle: string) => {
     doc.setFontSize(10);
     doc.setFont('helvetica', 'normal');
     doc.text(doc.splitTextToSize(subtitle, 180), 14, yPos);
-    yPos += 10;
+    yPos += 15;
     
-    return { doc, pageHeight, yPos };
+    return { doc, pageHeight: doc.internal.pageSize.height, yPos };
 };
 
 export const generateKloeChecklist = () => {
@@ -156,7 +155,7 @@ export const generateFullAssessmentTemplate = () => {
 };
 
 export const generateIncidentLogTemplate = () => {
-    const { doc } = generatePdfScaffold(
+    const { doc, yPos } = generatePdfScaffold(
         'Incident Log Template',
         'Use this log to record all incidents, near misses, and safety events. This documentation is vital for demonstrating a learning culture.'
     );
@@ -164,7 +163,7 @@ export const generateIncidentLogTemplate = () => {
     autoTable(doc, {
         head: [['Date of Incident', 'Type (Incident/Near Miss)', 'Description of Event', 'Immediate Action Taken', 'Lessons Learned & Follow-up']],
         body: Array(15).fill(['', '', '', '', '']),
-        startY: (doc as any).lastAutoTable.finalY + 10,
+        startY: yPos,
         theme: 'grid',
         styles: { cellPadding: 3, minCellHeight: 20 },
     });
@@ -173,7 +172,7 @@ export const generateIncidentLogTemplate = () => {
 }
 
 export const generateStaffTrainingTemplate = () => {
-    const { doc } = generatePdfScaffold(
+    const { doc, yPos } = generatePdfScaffold(
         'Staff Training Tracker',
         'Use this tracker to monitor mandatory and supplementary training for all staff members. This is key for demonstrating a safe and effective workforce.'
     );
@@ -181,7 +180,7 @@ export const generateStaffTrainingTemplate = () => {
     autoTable(doc, {
         head: [['Staff Name', 'Role', 'Training Course', 'Date Completed', 'Expiry Date', 'Competency Assessed (Y/N)']],
         body: Array(15).fill(['', '', '', '', '', '']),
-        startY: (doc as any).lastAutoTable.finalY + 10,
+        startY: yPos,
         theme: 'grid',
         styles: { cellPadding: 3, minCellHeight: 15 },
     });
